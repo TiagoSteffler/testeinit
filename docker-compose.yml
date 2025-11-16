@@ -1,0 +1,67 @@
+services:
+  # InfluxDB v2
+  influxdb:
+    image: influxdb:2.7
+    container_name: esp32-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=adminpassword
+      - DOCKER_INFLUXDB_INIT_ORG=esp32-org
+      - DOCKER_INFLUXDB_INIT_BUCKET=esp32-devices
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=my-super-secret-auth-token
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    networks:
+      - esp32-network
+    restart: unless-stopped
+
+  # Mosquitto MQTT Broker
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: esp32-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    networks:
+      - esp32-network
+    restart: unless-stopped
+
+  # Backend Node.js
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: esp32-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - HOST_IP=${HOST_IP:-}
+      - INFLUX_URL=http://influxdb:8086
+      - INFLUX_TOKEN=my-super-secret-auth-token
+      - INFLUX_ORG=esp32-org
+      - INFLUX_BUCKET=esp32-devices
+      - MQTT_BROKER=mqtt://mosquitto:1883
+      - MQTT_CLIENT_ID=esp32-manager
+    depends_on:
+      - influxdb
+      - mosquitto
+    networks:
+      - esp32-network
+    restart: unless-stopped
+
+volumes:
+  influxdb-data:
+  influxdb-config:
+
+networks:
+  esp32-network:
+    driver: bridge

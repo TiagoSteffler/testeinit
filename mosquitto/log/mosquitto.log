@@ -1,0 +1,303 @@
+1762950506: mosquitto version 2.0.22 starting
+1762950506: Config loaded from /mosquitto/config/mosquitto.conf.
+1762950506: Opening ipv4 listen socket on port 1883.
+1762950506: Opening ipv6 listen socket on port 1883.
+1762950506: mosquitto version 2.0.22 running
+1762950507: New connection from 172.18.0.4:38824 on port 1883.
+1762950507: New client connected from 172.18.0.4:38824 as esp32-manager (p2, c1, k60).
+1762952306: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1762952687: Client esp32-manager closed its connection.
+1762952696: New connection from 172.18.0.4:52896 on port 1883.
+1762952696: New client connected from 172.18.0.4:52896 as esp32-manager (p2, c1, k60).
+1762952980: Client esp32-manager closed its connection.
+1762952985: New connection from 172.18.0.4:50646 on port 1883.
+1762952985: New client connected from 172.18.0.4:50646 as esp32-manager (p2, c1, k60).
+1762955599: mosquitto version 2.0.22 starting
+1762955599: Config loaded from /mosquitto/config/mosquitto.conf.
+1762955599: Opening ipv4 listen socket on port 1883.
+1762955599: Opening ipv6 listen socket on port 1883.
+1762955599: mosquitto version 2.0.22 running
+1762955600: New connection from 172.18.0.2:33564 on port 1883.
+1762955600: New client connected from 172.18.0.2:33564 as esp32-manager (p2, c1, k60).
+1762955604: Client esp32-manager closed its connection.
+1762955607: New connection from 172.18.0.2:53216 on port 1883.
+1762955607: New client connected from 172.18.0.2:53216 as esp32-manager (p2, c1, k60).
+1762955810: Client esp32-manager closed its connection.
+1762955812: New connection from 172.18.0.2:54746 on port 1883.
+1762955812: New client connected from 172.18.0.2:54746 as esp32-manager (p2, c1, k60).
+1762956435: Client esp32-manager closed its connection.
+1762956439: New connection from 172.18.0.2:33482 on port 1883.
+1762956439: New client connected from 172.18.0.2:33482 as esp32-manager (p2, c1, k60).
+1762956579: New connection from 172.18.0.1:48972 on port 1883.
+1762956579: New client connected from 172.18.0.1:48972 as 1 (p2, c1, k15).
+1762956692: Client 1 has exceeded timeout, disconnecting.
+1762956768: New connection from 172.18.0.1:43400 on port 1883.
+1762956768: New client connected from 172.18.0.1:43400 as 1 (p2, c1, k15).
+1762956776: New connection from 172.18.0.1:35192 on port 1883.
+1762956776: Client 1 already connected, closing old connection.
+1762956776: New client connected from 172.18.0.1:35192 as 1 (p2, c1, k15).
+1762956787: New connection from 172.18.0.1:33806 on port 1883.
+1762956787: Client 1 already connected, closing old connection.
+1762956787: New client connected from 172.18.0.1:33806 as 1 (p2, c1, k15).
+1762957025: New connection from 172.18.0.1:51830 on port 1883.
+1762957025: New client connected from 172.18.0.1:51830 as 2 (p2, c1, k15).
+1762957246: Client 2 closed its connection.
+1762957246: Client 1 closed its connection.
+1762957399: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1762959200: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1762961001: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1762962802: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1762963395: Client esp32-manager closed its connection.
+1762963395: mosquitto version 2.0.22 terminating
+1762963395: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763215283: mosquitto version 2.0.22 starting
+1763215283: Config loaded from /mosquitto/config/mosquitto.conf.
+1763215283: Opening ipv4 listen socket on port 1883.
+1763215283: Opening ipv6 listen socket on port 1883.
+1763215283: mosquitto version 2.0.22 running
+1763215284: New connection from 172.18.0.4:49848 on port 1883.
+1763215284: New client connected from 172.18.0.4:49848 as esp32-manager (p2, c1, k60).
+1763215947: Client esp32-manager closed its connection.
+1763215951: New connection from 172.18.0.4:51332 on port 1883.
+1763215951: New client connected from 172.18.0.4:51332 as esp32-manager (p2, c1, k60).
+1763216253: Client esp32-manager closed its connection.
+1763216335: mosquitto version 2.0.22 terminating
+1763216335: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763216342: mosquitto version 2.0.22 starting
+1763216342: Config loaded from /mosquitto/config/mosquitto.conf.
+1763216342: Opening ipv4 listen socket on port 1883.
+1763216342: Opening ipv6 listen socket on port 1883.
+1763216342: mosquitto version 2.0.22 running
+1763218143: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763219067: New connection from 172.18.0.4:56270 on port 1883.
+1763219067: New client connected from 172.18.0.4:56270 as esp32-manager (p2, c1, k60).
+1763219589: Client esp32-manager closed its connection.
+1763219590: mosquitto version 2.0.22 terminating
+1763219590: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763229354: mosquitto version 2.0.22 starting
+1763229354: Config loaded from /mosquitto/config/mosquitto.conf.
+1763229354: Opening ipv4 listen socket on port 1883.
+1763229354: Opening ipv6 listen socket on port 1883.
+1763229354: mosquitto version 2.0.22 running
+1763229354: New connection from 172.18.0.4:52210 on port 1883.
+1763229354: New client connected from 172.18.0.4:52210 as esp32-manager (p2, c1, k60).
+1763229656: Client esp32-manager closed its connection.
+1763229656: mosquitto version 2.0.22 terminating
+1763229656: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763229656: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763229656: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763229656: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763229676: mosquitto version 2.0.22 starting
+1763229676: Config loaded from /mosquitto/config/mosquitto.conf.
+1763229676: Opening ipv4 listen socket on port 1883.
+1763229676: Opening ipv6 listen socket on port 1883.
+1763229676: mosquitto version 2.0.22 running
+1763230461: New connection from 172.18.0.4:40968 on port 1883.
+1763230461: New client connected from 172.18.0.4:40968 as esp32-manager (p2, c1, k60).
+1763230519: Client esp32-manager closed its connection.
+1763230519: New connection from 172.18.0.4:45936 on port 1883.
+1763230519: New client connected from 172.18.0.4:45936 as esp32-manager (p2, c1, k60).
+1763231639: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763231639: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763231639: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763231639: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763233604: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763233604: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763233604: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763233604: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763235569: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763235569: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763235569: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763235569: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763236010: Client esp32-manager closed its connection.
+1763236011: New connection from 172.18.0.4:41156 on port 1883.
+1763236011: New client connected from 172.18.0.4:41156 as esp32-manager (p2, c1, k60).
+1763236656: New connection from 172.18.0.1:49252 on port 1883.
+1763236656: New client connected from 172.18.0.1:49252 as esp2 (p2, c1, k15).
+1763236662: New connection from 172.18.0.1:38582 on port 1883.
+1763236662: Client esp2 already connected, closing old connection.
+1763236662: New client connected from 172.18.0.1:38582 as esp2 (p2, c1, k15).
+1763236670: New connection from 172.18.0.1:38584 on port 1883.
+1763236670: Client esp2 already connected, closing old connection.
+1763236670: New client connected from 172.18.0.1:38584 as esp2 (p2, c1, k15).
+1763236677: New connection from 172.18.0.1:50514 on port 1883.
+1763236677: Client esp2 already connected, closing old connection.
+1763236677: New client connected from 172.18.0.1:50514 as esp2 (p2, c1, k15).
+1763236683: New connection from 172.18.0.1:50524 on port 1883.
+1763236683: Client esp2 already connected, closing old connection.
+1763236683: New client connected from 172.18.0.1:50524 as esp2 (p2, c1, k15).
+1763236689: New connection from 172.18.0.1:40596 on port 1883.
+1763236689: Client esp2 already connected, closing old connection.
+1763236689: New client connected from 172.18.0.1:40596 as esp2 (p2, c1, k15).
+1763236695: New connection from 172.18.0.1:48102 on port 1883.
+1763236695: Client esp2 already connected, closing old connection.
+1763236695: New client connected from 172.18.0.1:48102 as esp2 (p2, c1, k15).
+1763236703: New connection from 172.18.0.1:48116 on port 1883.
+1763236703: Client esp2 already connected, closing old connection.
+1763236703: New client connected from 172.18.0.1:48116 as esp2 (p2, c1, k15).
+1763236715: New connection from 172.18.0.1:57618 on port 1883.
+1763236715: Client esp2 already connected, closing old connection.
+1763236715: New client connected from 172.18.0.1:57618 as esp2 (p2, c1, k15).
+1763236721: New connection from 172.18.0.1:57022 on port 1883.
+1763236721: Client esp2 already connected, closing old connection.
+1763236721: New client connected from 172.18.0.1:57022 as esp2 (p2, c1, k15).
+1763236728: New connection from 172.18.0.1:34452 on port 1883.
+1763236728: Client esp2 already connected, closing old connection.
+1763236728: New client connected from 172.18.0.1:34452 as esp2 (p2, c1, k15).
+1763236737: New connection from 172.18.0.1:34458 on port 1883.
+1763236737: Client esp2 already connected, closing old connection.
+1763236737: New client connected from 172.18.0.1:34458 as esp2 (p2, c1, k15).
+1763236743: New connection from 172.18.0.1:57034 on port 1883.
+1763236743: Client esp2 already connected, closing old connection.
+1763236743: New client connected from 172.18.0.1:57034 as esp2 (p2, c1, k15).
+1763236749: New connection from 172.18.0.1:55754 on port 1883.
+1763236749: Client esp2 already connected, closing old connection.
+1763236749: New client connected from 172.18.0.1:55754 as esp2 (p2, c1, k15).
+1763236755: New connection from 172.18.0.1:55756 on port 1883.
+1763236755: Client esp2 already connected, closing old connection.
+1763236755: New client connected from 172.18.0.1:55756 as esp2 (p2, c1, k15).
+1763236765: New connection from 172.18.0.1:46276 on port 1883.
+1763236765: Client esp2 already connected, closing old connection.
+1763236765: New client connected from 172.18.0.1:46276 as esp2 (p2, c1, k15).
+1763236771: New connection from 172.18.0.1:45354 on port 1883.
+1763236771: Client esp2 already connected, closing old connection.
+1763236771: New client connected from 172.18.0.1:45354 as esp2 (p2, c1, k15).
+1763236777: New connection from 172.18.0.1:45366 on port 1883.
+1763236777: Client esp2 already connected, closing old connection.
+1763236777: New client connected from 172.18.0.1:45366 as esp2 (p2, c1, k15).
+1763236783: New connection from 172.18.0.1:60638 on port 1883.
+1763236783: Client esp2 already connected, closing old connection.
+1763236783: New client connected from 172.18.0.1:60638 as esp2 (p2, c1, k15).
+1763236790: New connection from 172.18.0.1:60650 on port 1883.
+1763236790: Client esp2 already connected, closing old connection.
+1763236790: New client connected from 172.18.0.1:60650 as esp2 (p2, c1, k15).
+1763236800: New connection from 172.18.0.1:48786 on port 1883.
+1763236800: Client esp2 already connected, closing old connection.
+1763236800: New client connected from 172.18.0.1:48786 as esp2 (p2, c1, k15).
+1763236811: New connection from 172.18.0.1:39784 on port 1883.
+1763236811: Client esp2 already connected, closing old connection.
+1763236811: New client connected from 172.18.0.1:39784 as esp2 (p2, c1, k15).
+1763236817: New connection from 172.18.0.1:52298 on port 1883.
+1763236817: Client esp2 already connected, closing old connection.
+1763236817: New client connected from 172.18.0.1:52298 as esp2 (p2, c1, k15).
+1763236823: New connection from 172.18.0.1:52310 on port 1883.
+1763236823: Client esp2 already connected, closing old connection.
+1763236823: New client connected from 172.18.0.1:52310 as esp2 (p2, c1, k15).
+1763236832: New connection from 172.18.0.1:41294 on port 1883.
+1763236832: Client esp2 already connected, closing old connection.
+1763236832: New client connected from 172.18.0.1:41294 as esp2 (p2, c1, k15).
+1763236838: New connection from 172.18.0.1:52784 on port 1883.
+1763236838: Client esp2 already connected, closing old connection.
+1763236838: New client connected from 172.18.0.1:52784 as esp2 (p2, c1, k15).
+1763236849: New connection from 172.18.0.1:36968 on port 1883.
+1763236849: Client esp2 already connected, closing old connection.
+1763236849: New client connected from 172.18.0.1:36968 as esp2 (p2, c1, k15).
+1763236855: New connection from 172.18.0.1:36974 on port 1883.
+1763236855: Client esp2 already connected, closing old connection.
+1763236855: New client connected from 172.18.0.1:36974 as esp2 (p2, c1, k15).
+1763236864: New connection from 172.18.0.1:41954 on port 1883.
+1763236864: Client esp2 already connected, closing old connection.
+1763236864: New client connected from 172.18.0.1:41954 as esp2 (p2, c1, k15).
+1763236870: New connection from 172.18.0.1:44722 on port 1883.
+1763236870: Client esp2 already connected, closing old connection.
+1763236870: New client connected from 172.18.0.1:44722 as esp2 (p2, c1, k15).
+1763236890: New connection from 172.18.0.1:43808 on port 1883.
+1763236890: Client esp2 already connected, closing old connection.
+1763236890: New client connected from 172.18.0.1:43808 as esp2 (p2, c1, k15).
+1763236896: New connection from 172.18.0.1:43818 on port 1883.
+1763236896: Client esp2 already connected, closing old connection.
+1763236896: New client connected from 172.18.0.1:43818 as esp2 (p2, c1, k15).
+1763236973: New connection from 172.18.0.1:42622 on port 1883.
+1763236973: Client esp2 already connected, closing old connection.
+1763236973: New client connected from 172.18.0.1:42622 as esp2 (p2, c1, k15).
+1763236977: New connection from 172.18.0.1:42632 on port 1883.
+1763236977: Client esp2 already connected, closing old connection.
+1763236977: New client connected from 172.18.0.1:42632 as esp2 (p2, c1, k15).
+1763237044: New connection from 172.18.0.1:51398 on port 1883.
+1763237044: Client esp2 already connected, closing old connection.
+1763237044: New client connected from 172.18.0.1:51398 as esp2 (p2, c1, k15).
+1763237055: New connection from 172.18.0.1:40972 on port 1883.
+1763237055: Client esp2 already connected, closing old connection.
+1763237055: New client connected from 172.18.0.1:40972 as esp2 (p2, c1, k15).
+1763237528: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763237528: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763237528: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763237528: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763239493: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763239493: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763239493: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763239493: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763241457: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763241457: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763241457: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763241457: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763241842: Client esp32-manager closed its connection.
+1763241843: New connection from 172.18.0.4:60100 on port 1883.
+1763241843: New client connected from 172.18.0.4:60100 as esp32-manager (p2, c1, k60).
+1763241972: Client esp32-manager closed its connection.
+1763241973: New connection from 172.18.0.4:42364 on port 1883.
+1763241973: New client connected from 172.18.0.4:42364 as esp32-manager (p2, c1, k60).
+1763242029: Client esp2 closed its connection.
+1763242091: Client esp32-manager closed its connection.
+1763242092: New connection from 172.18.0.4:58108 on port 1883.
+1763242092: New client connected from 172.18.0.4:58108 as esp32-manager (p2, c1, k60).
+1763242227: New connection from 172.18.0.1:50258 on port 1883.
+1763242227: New client connected from 172.18.0.1:50258 as esp3 (p2, c1, k15).
+1763243072: Client esp3 closed its connection.
+1763243400: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763243400: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763243400: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763243400: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763245365: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763245365: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763245365: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763245365: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763247329: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763247329: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763247329: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763247329: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763249294: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763249294: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763249294: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763249294: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763251258: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763251258: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763251258: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763251258: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763253223: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763253223: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763253223: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763253223: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763255188: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763255188: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763255188: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763255188: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763257153: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763257153: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763257153: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763257153: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763259117: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763259117: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763259117: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763259117: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
+1763261082: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1763261082: Warning: File /mosquitto/data//mosquitto.db.new has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/data//mosquitto.db.new`.
+1763261082: Warning: File /mosquitto/data//mosquitto.db.new owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/data//mosquitto.db.new`.
+1763261082: Warning: File /mosquitto/data//mosquitto.db.new group is not mosquitto. Future versions will refuse to load this file.
