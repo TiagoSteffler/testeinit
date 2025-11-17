@@ -1,7 +1,14 @@
 
 #include <Trabalho.hpp>
 
+/*
+=======================================================================
+BIBLIOTECA DE INICIALIZACAO DO SISTEMA
 
+Possui rotinas para inicializar conecxoes e setup de redes WiFi e MQTT, assim como
+funcoes de pareamento com servidor local via HTTP.
+=======================================================================
+*/
 
 /// @brief Inicializa a comunicacao serial
 void initSerial() {
@@ -271,13 +278,13 @@ int tryPairing(){
       return -1;
     }
     
-    // Salva as configurações MQTT
+    // Salva as configuracoes MQTT
     if (saveMQTTConfig(broker.c_str(), port.c_str(), id.c_str()) != 0) {
-      Serial.println("Erro ao salvar configurações MQTT");
+      Serial.println("Erro ao salvar configuracoes MQTT");
       return -1;
     }
     
-    Serial.println("Todas as configurações salvas com sucesso!");
+    Serial.println("Todas as configuracoes salvas com sucesso!");
     Serial.println("Reiniciando em 2 segundos...");
     delay(2000);
     ESP.restart();
@@ -383,8 +390,187 @@ void callbackMQTT(char* topic, byte* payload, unsigned int length) {
        char c = (char)payload[i];
        msg += c;
     }
-    Serial.print("[MQTT] Mensagem recebida: ");
+    Serial.print("[MQTT] Mensagem recebida no topico: ");
+    Serial.println(topic);
+    Serial.print("[MQTT] Payload: ");
     Serial.println(msg);
+    
+    // Converte o tópico para String para facilitar comparação
+    String topicStr = String(topic);
+    
+    // mensagens esperadas:
+    String setSensor = mqttConfig.id + "/settings/sensors/set";
+    String getSensor = mqttConfig.id + "/settings/sensors/get";
+    String removeSensor = mqttConfig.id + "/settings/sensors/remove";
+    String resetDevice = mqttConfig.id + "/settings/device/reset";
+
+    // Caso seja para configurar um sensor ==========================================
+    if (topicStr == setSensor) {
+        Serial.println("[MQTT] Comando de configuracao de sensor detectado");
+        
+        // Cria uma copia do payload como string null-terminated
+        char jsonPayload[length + 1];
+        memcpy(jsonPayload, payload, length);
+        jsonPayload[length] = '\0';
+        
+        // Parse do JSON recebido para verificar a estrutura
+        StaticJsonDocument<2048> doc;
+        DeserializationError error = deserializeJson(doc, jsonPayload);
+        
+        if (error) {
+            Serial.print("Erro ao parsear JSON: ");
+            Serial.println(error.c_str());
+            payloadTopicSensors = mqttConfig.id + "/settings/sensors/set/response";
+            payloadSensors = "ERROR: Invalid JSON";
+            publishGetterMQTT = true;
+            return;
+        }
+        
+        int totalProcessados = 0;
+        int totalErros = 0;
+        
+        // Verifica se o JSON contém um array "sensors" 
+        if (doc.containsKey("sensors") && doc["sensors"].is<JsonArray>()) {
+            JsonArray sensorsArray = doc["sensors"];
+            Serial.print("Processando ");
+            Serial.print(sensorsArray.size());
+            Serial.println(" sensor(es)...");
+            
+            // Processa cada sensor do array
+            for (JsonObject sensorObj : sensorsArray) {
+                // Serializa o sensor individual em uma string JSON
+                StaticJsonDocument<512> singleSensorDoc;
+                singleSensorDoc.set(sensorObj);
+                
+                String sensorJson;
+                serializeJson(singleSensorDoc, sensorJson);
+                
+                // Chama a funcao para adicionar ou atualizar o sensor
+                int resultado = addOrUpdateSensor(sensorJson.c_str());
+                
+                if (resultado > 0) {
+                    totalProcessados++;
+                } else {
+                    totalErros++;
+                }
+            }
+        } else {
+            // Caso o JSON seja um único sensor (formato antigo)
+            Serial.println("JSON no formato de sensor unico");
+            int resultado = addOrUpdateSensor(jsonPayload);
+            
+            if (resultado > 0) {
+                totalProcessados = 1;
+            } else {
+                totalErros = 1;
+            }
+        }
+        
+        // Envia resposta ao servidor
+        payloadTopicSensors = mqttConfig.id + "/settings/sensors/set/response";
+        
+        if (totalErros == 0 && totalProcessados > 0) {
+            Serial.print("[MQTT] ");
+            Serial.print(totalProcessados);
+            Serial.println(" sensor(es) adicionado(s)/editado(s) com sucesso!");
+            payloadSensors = "OK: " + String(totalProcessados) + " sensor(es) processado(s)";
+        } else if (totalProcessados > 0 && totalErros > 0) {
+            Serial.print("[MQTT] ");
+            Serial.print(totalProcessados);
+            Serial.print(" sensor(es) OK, ");
+            Serial.print(totalErros);
+            Serial.println(" com erro");
+            payloadSensors = "PARTIAL: " + String(totalProcessados) + " OK, " + String(totalErros) + " errors";
+        } else {
+            Serial.println("[MQTT] Erro ao processar configuracao do(s) sensor(es)");
+            payloadSensors = "ERROR";
+        }
+        
+        // Aguarda um momento para garantir que os dados estejam prontos
+        delay(10);
+        
+        // Publica a resposta
+        publishGetterMQTT = true;
+    }
+
+    // Caso seja para requisitar a lista de sensores ==========================================
+    else if (topicStr == getSensor) {
+        Serial.println("[MQTT] Comando de requisicao de sensores detectado");
+        
+        // Prepara o array JSON com as configuracoes dos sensores
+        StaticJsonDocument<2048> doc;
+        JsonArray sensorsArray = doc.to<JsonArray>();
+        
+        for (const Sensor& sensor : sensores) {
+            JsonObject sensorJson = sensorsArray.createNestedObject();
+            sensorJson["id"] = sensor.id;
+            sensorJson["tipo"] = static_cast<int>(sensor.tipo);
+            sensorJson["desc"] = sensor.desc;
+            sensorJson["atributo1"] = sensor.atributo1;
+            sensorJson["atributo2"] = sensor.atributo2;
+            sensorJson["atributo3"] = sensor.atributo3;
+            sensorJson["atributo4"] = sensor.atributo4;
+            
+            JsonArray pinosArray = sensorJson.createNestedArray("pinos");
+            for (const Pino& pino : sensor.pinos) {
+                JsonObject pinoJson = pinosArray.createNestedObject();
+                pinoJson["pino"] = pino.pin;
+                pinoJson["tipo"] = static_cast<int>(pino.tipo);
+            }
+        }
+        
+        // Serializa o JSON para string
+        payloadSensors = "";
+        serializeJson(doc, payloadSensors);
+        
+        // Publica a resposta
+        payloadTopicSensors = mqttConfig.id + "/settings/sensors/get/response";
+        if (payloadSensors.length() == 0) payloadSensors = "[]"; // Garante que sempre haja algo para enviar
+        
+        // Aguarda um momento para garantir que os dados estejam prontos
+        delay(10);
+        
+        publishGetterMQTT = true;
+    }
+
+    // Para remover um sensor =========================================================
+    else if (topicStr == removeSensor) {
+        Serial.println("[MQTT] Comando de remocao de sensor detectado");
+        
+        // Cria uma copia do payload como string null-terminated
+        char jsonPayload[length + 1];
+        memcpy(jsonPayload, payload, length);
+        jsonPayload[length] = '\0';
+        
+        // Chama a funcao para remover o sensor
+        int resultado = removeSensorById(jsonPayload);
+        // Envia resposta ao servidor
+        payloadTopicSensors = mqttConfig.id + "/settings/sensors/remove/response";
+        if (resultado > 0) {
+            Serial.println("[MQTT] Sensor removido com sucesso!");
+            payloadSensors = "OK";
+        } else {
+            Serial.println("[MQTT] Erro ao processar remocao do sensor");
+            payloadSensors = "ERROR";
+        }
+        
+        // Aguarda um momento para garantir que os dados estejam prontos
+        delay(10);
+        
+        // Publica a resposta
+        publishGetterMQTT = true;
+    }
+
+    // Para resetar o dispositivo =========================================================
+    else if (topicStr == resetDevice) {
+        Serial.println("[MQTT] Comando de reset do dispositivo detectado");
+        
+        // Reseta o dispositivo
+        eraseAllConfigurations();
+        Serial.println("Reiniciando em 2 segundos...");
+        delay(2000);
+        ESP.restart();
+    }
 }
 
 
@@ -401,10 +587,12 @@ int subscribeMQTTTopics() {
 
     // verifica se o arquivo esta vazio
     if (topicsMQTT.size() == 0) {
-        Serial.println("Arquivo de topicos MQTT vazio. Criando topico config");
+        Serial.println("Arquivo de topicos MQTT vazio. Criando topicos padrao");
         topicsMQTT.close();
         topicsMQTT = SPIFFS.open("/topics.txt", "w");
-        topicsMQTT.println("device/" + mqttConfig.id + "/config");
+        topicsMQTT.println(mqttConfig.id + "/settings/sensors/get");
+        topicsMQTT.println(mqttConfig.id + "/settings/sensors/set");
+        topicsMQTT.println(mqttConfig.id + "/settings/sensors/remove");
         topicsMQTT.close();
         topicsMQTT = SPIFFS.open("/topics.txt", "r");
     }
@@ -429,7 +617,7 @@ int subscribeMQTTTopics() {
 
 
 /// @brief Tenta reconectar ao broker MQTT com timeout
-/// @param config Configurações do MQTT
+/// @param config Configuracoes do MQTT
 /// @param maxAttempts Número máximo de tentativas (0 = infinito)
 /// @return true se conectado, false se atingiu o limite de tentativas
 bool reconnectMQTT(MQTTConfig config, int maxAttempts = 5) {
@@ -461,7 +649,6 @@ bool reconnectMQTT(MQTTConfig config, int maxAttempts = 5) {
                 Serial.println("!!! Maximo de tentativas atingido !!!");
                 return false;
             }
-            
             Serial.println("Havera nova tentatica de conexao em 2s");
             delay(2000);
         }
@@ -493,14 +680,14 @@ void publishHeartbeatMQTT() {
 }
 
 
-/// @brief Inicializa o cliente MQTT com configurações do SPIFFS
+/// @brief Inicializa o cliente MQTT com configuracoes do SPIFFS
 /// @return 0 se sucedido, -1 se falhou
 int initMQTT(void) {
     
-    // Le as configurações do MQTT do arquivo
+    // Le as configuracoes do MQTT do arquivo
     File fileMQTT = SPIFFS.open("/mqtt.txt", "r");
     if (!fileMQTT) {
-      Serial.println("Erro ao abrir arquivo de configurações MQTT");
+      Serial.println("Erro ao abrir arquivo de configuracoes MQTT");
       return -1;
     }
 
@@ -513,9 +700,9 @@ int initMQTT(void) {
     port.trim();
     id.trim();
     
-    // Valida se as configurações não estão vazias
+    // Valida se as configuracoes não estão vazias
     if (broker.length() == 0 || port.length() == 0 || id.length() == 0) {
-      Serial.println("Configurações MQTT vazias. Aguardando pairing via /pair");
+      Serial.println("Configuracoes MQTT vazias. Aguardando pairing via /pair");
       return -1;
     }
     
@@ -523,7 +710,7 @@ int initMQTT(void) {
     mqttConfig.port = port;
     mqttConfig.id = id;
 
-    Serial.println("Configurações MQTT:");
+    Serial.println("Configuracoes MQTT:");
     Serial.print("Broker: ");
     Serial.println(mqttConfig.broker);
     Serial.print(" - Porta: ");
@@ -533,11 +720,12 @@ int initMQTT(void) {
 
     MQTT.setServer(mqttConfig.broker.c_str(), port.toInt());
     MQTT.setCallback(callbackMQTT);
+    MQTT.setBufferSize(2048); // Aumenta o buffer para mensagens maiores
 
     
     // Tenta conectar com limite de 10 tentativas
-    if (!reconnectMQTT(mqttConfig, 10)) {
-      Serial.println("> Nao foi possivel conectar ao MQTT apos 10 tentativas");
+    if (!reconnectMQTT(mqttConfig, 5)) {
+      Serial.println("> Nao foi possivel conectar ao MQTT apos 5 tentativas");
       return -1;
     }
     
@@ -667,7 +855,7 @@ int initESP() {
         // Inicializa sensores e atuadores aqui
         Serial.println(" >>>>> Inicializacao concluida com sucesso! <<<<<");
 
-        // a definir
+        initDevices();
     }
 
     return 0;
